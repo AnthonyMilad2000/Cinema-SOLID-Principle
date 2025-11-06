@@ -85,5 +85,14 @@ namespace Cinema.Repositories
                 return 0;
             }
         }
+        public async Task<T?> GetOneAsync(
+          Expression<Func<T, bool>>? expression = null,
+          Expression<Func<T, object>>[]? includes = null,
+          bool tracked = true,
+          CancellationToken cancellationToken = default)
+        {
+            return (await GetAsync(expression, includes, tracked, cancellationToken)).FirstOrDefault();
+        }
+
     }
 }

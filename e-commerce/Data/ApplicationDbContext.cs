@@ -1,9 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Cinema.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace Cinema.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
@@ -17,7 +18,9 @@ namespace Cinema.Data
 
         public DbSet<MovieSchedule> MovieSchedules { get; set; }
         public DbSet<MovieActors> MovieActors { get; set; }
-
+        public DbSet<ApplicationUserOTP> ApplicationUserOTPs { get; set; }
+        public DbSet<Cinema.Models.ViewModels.ValidateOTP> ValidateOTP { get; set; } = default!;
+        public DbSet<Cinema.Models.ViewModels.NewPasswordVM> NewPasswordVM { get; set; } = default!;
         //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         //{
         //    base.OnConfiguring(optionsBuilder);

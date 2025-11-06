@@ -15,6 +15,12 @@ namespace Cinema.Repositories.IRepository
         bool tracked = true,
         CancellationToken cancellationToken = default);
 
+
+        void Update(T entity);
+
+
+        void Delete(T entity);
+
         Task<T?> GetOne(
      Expression<Func<T, bool>>? expression = null,
      Expression<Func<T, object>>[]? include = null,
@@ -23,13 +29,14 @@ namespace Cinema.Repositories.IRepository
 
 
 
-        void Update(T entity);
-
-
-       void Delete(T entity);
 
 
         Task<int> CommitAsync(CancellationToken cancellationToken = default);
-       
+
+        Task<T?> GetOneAsync(
+          Expression<Func<T, bool>>? expression = null,
+          Expression<Func<T, object>>[]? includes = null,
+          bool tracked = true,
+          CancellationToken cancellationToken = default);
     }
 }

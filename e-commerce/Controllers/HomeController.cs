@@ -17,6 +17,11 @@ namespace Cinema.Controllers
         {
             return View();
         }
+        public IActionResult IndexHome()
+        {
+            return Redirect("Identity");
+        }
+
 
         public IActionResult Privacy()
         {
